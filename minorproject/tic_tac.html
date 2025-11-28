@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tic-tac-toe</title>
+    <link rel="stylesheet" href="game.css">
+    
+</head>
+<body>
+    <main>
+        <h1>TIC TAC TOE</h1>
+        <div id ="co">
+            <DIV id="GAME">
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></button>
+                 <button class="box"></butto>
+             </DIV>
+             <button id="reset">Reset</button>
+        </div>
+
+    </main>
+    <script src="game.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+     
+	<link rel="stylesheet" href="tic_tac.css">
+</head>
+<body>
+
+<div class="game-container">
+    <h2 id="status">X's Turn</h2>
+
+    <div class="board">
+        <div id="0" class="cell" onclick="handleClick(0)"></div>
+        <div id="1" class="cell" onclick="handleClick(1)"></div>
+        <div id="2" class="cell" onclick="handleClick(2)"></div>
+        <div id="3" class="cell" onclick="handleClick(3)"></div>
+        <div id="4" class="cell" onclick="handleClick(4)"></div>
+        <div id="5" class="cell" onclick="handleClick(5)"></div>
+        <div id="6" class="cell" onclick="handleClick(6)"></div>
+        <div id="7" class="cell" onclick="handleClick(7)"></div>
+        <div id="8" class="cell" onclick="handleClick(8)"></div>
+    </div>
+
+    <button id="reset" onclick="resetGame()">Reset Game</button>
+</div>
+
+<script src="tic_tac.js"></script>
+
+</body>
+</html>

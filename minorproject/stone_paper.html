@@ -1,0 +1,131 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stone paper sizzer stone</title>
+    <!-- <link rel="stylesheet" href="stone_paper.py"> -->
+
+    <style>
+                 @keyframes move{
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50px); }
+  }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+           .MOVE{
+            /* padding-right: 20px; */
+            margin-left: 200px;
+                       display: flex;
+                    
+                    animation:  move 3s alternate-reverse  ,move 2s alternate linear infinite ;
+                 }
+        .game-box {
+            background: white;
+            background-image: image-set("imagebg.jpg");
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 700px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+            background: #3498db;
+            color: white;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h2 class="MOVE"> STONE PAPER SIZZER </h2>
+
+    <button onclick="play('stone')"> <img src="stone3.png" alt="not load"></button>
+    <button onclick="play('paper')"> <img src="paper.png" alt=""></button>
+    <button onclick="play('sizzer')">
+        <img src="sizzeer.png" alt="">
+    
+    </button>
+
+    <div id="resultBox">
+    <h3 id="yourChoice">Your Choice: -</h3>
+    <h3 id="computerChoice">Computer Choice: -</h3>
+    <h2 id="finalResult">Result: -</h2>
+</div>
+</div>
+
+<script>
+    // function play(user_Choice) {
+    //     fetch("http://localhost:5000/play", {
+    //         method: "POST",
+    //         headers: { "Content-Type": "application/json" },
+    //         body: JSON.stringify({ choice: user_Choice })
+    //     })
+    //     .then(res => res.json())
+    //     .then(data => {
+    //         document.getElementById("result").innerHTML =
+    //             `You: ${data.player}<br>Computer: ${data.computer}<br><br>Result: <b>${data.result}</b>`;
+    //     })
+    //     .catch(err => alert("Backend connection error!"));
+
+        function play(user) {
+    const choices = ['stone', 'paper', 'sizzer'];
+    const computer = choices[Math.floor(Math.random() * 3)];
+
+    let result = "";
+
+    if (user === computer) {
+        result = "Match Tie 😐";
+    }
+    else if (
+        (user === 'stone' && computer === 'paper') ||
+        (user === 'paper' && computer === 'sizzer') ||
+        (user === 'sizzer' && computer === 'stone')
+    ) {
+        result = "You loss 😢 ";
+    }
+    else {
+        result = "You win ";
+    }
+
+    document.getElementById("yourChoice").innerText = "Your Choice: " + user;
+    document.getElementById("computerChoice").innerText = "Computer Choice: " + computer;
+    document.getElementById("finalResult").innerText = "Result: " + result;
+}
+
+
+
+
+
+
+    
+</script>
+
+</body>
+</html>
+

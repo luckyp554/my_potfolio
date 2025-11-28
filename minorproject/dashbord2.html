@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Analyst Dashboard Showcase</title>
+    <link rel="stylesheet" href="dashbord.css">
+</head>
+<body>
+<div class="overlay">
+    <h1>GLOBAL POPULATION Dashboard </h1>
+
+    <!-- Slider Section -->
+    <div class="slider-container">
+        <div class="slide active"><img src="secdash1.png" alt="Dashboard 1"></div>
+        <div class="slide"><img src="secdash3.png" alt="Dashboard 2"></div>
+        <div class="slide"><img src="secdash2.png" alt="Dashboard 3"></div>
+
+        <button class="btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="btn next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <!-- Key Points -->
+    <div class="key-points">
+        <h2>Dashboard Key feature </h2>
+        <div class="points">
+            <div class="box"><li><strong>Global Population:</strong> Total 12.9M population with balanced gender distribution.</li></div>
+            <div class="box"> <li><strong>Gender Analysis:</strong> Male and Female population almost equal, shown using a donut chart.</li></div>
+            <div class="box"><li><strong>Regional Breakdown:</strong> Region-wise population comparison with interactive filters.</li></div>
+            <div class="box"><li><strong>Historical Growth:</strong> Line chart shows continuous rise in global population since 1950.</li></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let index = 0;
+function showSlide(n){
+    let slides = document.querySelectorAll('.slide');
+    slides.forEach(s => s.classList.remove('active'));
+    index = (n + slides.length) % slides.length;
+    slides[index].classList.add('active');
+}
+function changeSlide(n){
+    showSlide(index + n);
+}
+</script>
+
+</body>
+</html>

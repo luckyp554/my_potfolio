@@ -1,0 +1,111 @@
+
+    body{
+        margin:0;
+        font-family:Arial, Helvetica, sans-serif;
+        background:url('your-bg-image.jpg') no-repeat center/cover;
+        color:white;
+    }
+
+    .overlay{
+        background:rgba(0,0,0,0.6);
+        width:100%;
+        min-height:100vh;
+        padding:40px;
+    }
+
+    h1{
+        text-align:center;
+        font-size:40px;
+        text-shadow:0 0 10px #000;
+        margin-bottom:30px;
+    }
+
+    /* Slider */
+    .slider-container{
+        width:80%;
+        margin:auto;
+        position:relative;
+    }
+
+    .slide{
+        width:100%;
+        height:400px;
+        border-radius:15px;
+        overflow:hidden;
+        display:none;
+        transition:0.5s ease-in-out;
+    }
+
+    .slide img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+
+    .active{
+        display:block;
+        animation:fadeIn 1s;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0;} to{opacity:1;}
+    }
+
+    /* Buttons */
+    .btn{
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        background:#00000091;
+        color:white;
+        padding:10px 15px;
+        border:none;
+        cursor:pointer;
+        font-size:18px;
+    }
+
+    .prev{ left:10px; }
+    .next{ right:10px; }
+
+    /* Key Points Section */
+    .key-points{
+        margin-top:60px;
+        padding:30px;
+        background:rgba(255,255,255,0.1);
+        border-radius:20px;
+        backdrop-filter: blur(6px);
+        animation:slideUp 1.2s ease;
+    }
+
+    @keyframes slideUp{
+        from{transform:translateY(40px); opacity:0;} to{transform:translateY(0); opacity:1;}
+    }
+
+    .key-points h2{
+        text-align:center;
+        margin-bottom:20px;
+        font-size:30px;
+        text-shadow:0 0 10px #000;
+    }
+
+    .points{
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+        justify-content:center;
+    }
+
+    .box{
+        width:280px;
+        padding:20px;
+        background:#ffffff1a;
+        border-radius:15px;
+        text-align:center;
+        transition:0.4s;
+        cursor:pointer;
+    }
+
+    .box:hover{
+        background:#ffffff2f;
+        transform:scale(1.05);
+    }
